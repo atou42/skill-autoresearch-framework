@@ -1,0 +1,22 @@
+{
+  "schema_version": "skill-autoresearch-profile/v1",
+  "profile_id": "demo",
+  "target": {
+    "name": "demo-spec-writer",
+    "type": "skill",
+    "repo": "."
+  },
+  "commands": {
+    "prepare": [],
+    "mutate": "python3 examples/demo-spec-writer/tools/demo_mutate.py --target <run-dir>/example/target/SKILL.md --out <mutation-result-path>",
+    "evaluate": [
+      "python3 examples/demo-spec-writer/harness/evaluate.py --target <run-dir>/example/target/SKILL.md --out <results-dir>/eval-summary.json"
+    ],
+    "decide": "python3 examples/demo-spec-writer/tools/demo_decide.py --eval <results-dir>/eval-summary.json --mutation <mutation-result-path> --out <decision-path>",
+    "on_keep": [],
+    "on_discard": [],
+    "on_blocked": [],
+    "on_escalate": [],
+    "on_stop": []
+  }
+}
